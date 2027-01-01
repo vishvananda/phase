@@ -1,0 +1,27 @@
+[package]
+name = "phase-table"
+description = "Phase Host and Guest Bot adapters for magic-table/v1 (pure MIT OR Apache-2.0)"
+version.workspace = true
+edition = "2024"
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "phase-table-host"
+path = "src/bin/phase-table-host.rs"
+
+[[bin]]
+name = "phase-table-bot"
+path = "src/bin/phase-table-bot.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+engine = { package = "phase-engine", path = "../engine" }
+magic-table-botkit = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+magic-table-catalog = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+magic-table-proto = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+magic-table-transport = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+phase-ai = { path = "../phase-ai" }
+rand = "0.9"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
